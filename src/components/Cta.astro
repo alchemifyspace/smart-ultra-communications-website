@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { primaryPhone, url, waLink } from '../data/site';
+---
+<section class="cta">
+  <div class="container">
+    <p class="eyebrow">Ready when you are</p>
+    <h2 class="title">Need radios, a network or cameras? <em>Let's talk.</em></h2>
+    <p class="lede">Call our head office, send a WhatsApp message, or share your requirement and we will come back with a quote.</p>
+    <div class="hero-actions">
+      <a href={url('contact/')} class="btn btn-primary">Get a quote <Icon name="arrow-right" /></a>
+      <a href={waLink()} target="_blank" rel="noopener" class="btn btn-wa"><Icon name="whatsapp" /> WhatsApp</a>
+      <a href={`tel:${primaryPhone.link}`} class="btn btn-light"><Icon name="phone" /> {primaryPhone.label}</a>
+    </div>
+  </div>
+</section>

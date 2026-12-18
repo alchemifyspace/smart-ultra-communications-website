@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { company, services, url } from '../data/site';
+---
+<Base title={`Services | ${company.name}`}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Our services</p>
+      <h1 class="hero-title">Radio, network &amp; security, <em>all under one roof.</em></h1>
+      <p class="lede">Seven areas of work, one team responsible from survey to support.</p>
+      <div class="hero-meta">
+        {services.map((s) => <a class="chip" href={`#${s.slug}`}>{s.title}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="service-rows">
+        {services.map((s, i) => (
+          <article id={s.slug} class:list={['service-row reveal', { reverse: i % 2 === 1 }]}>
+            <div class="row-tile"><Icon name={s.icon} /></div>
+            <div>
+              <p class="eyebrow">{String(i + 1).padStart(2, '0')} · Solution</p>
+              <h2 class="title">{s.title}</h2>
+              <p class="lede">{s.body}</p>
+              <ul class="checks">{s.points.map((p) => <li><Icon name="check" /> {p}</li>)}</ul>
+              {s.brands.length > 0 && (
+                <div class="row-brands">
+                  <span class="label">Brands</span>
+                  {s.brands.map((b) => <span class="chip">{b}</span>)}
+                </div>
+              )}
+              <div style="margin-top:28px"><a href={url('contact/')} class="btn btn-primary">Ask about {s.title.split(' ')[0]} <Icon name="arrow-right" /></a></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

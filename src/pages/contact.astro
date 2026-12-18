@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { company, services, waLink, whatsappNumber } from '../data/site';
+---
+<Base title={`Contact | ${company.name}`}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact us</p>
+      <h1 class="hero-title">Tell us what you need, <em>we'll take it from there.</em></h1>
+      <p class="lede">Call, WhatsApp or send your requirement below. We reply during business hours: {company.hours}.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="container">
+      <div class="contact-info">
+        {company.phones.map((p, i) => (
+          <a class="contact-card" href={`tel:${p.link}`}>
+            <span class="item-icon"><Icon name="phone" /></span>
+            <span><small>{i === 0 ? 'Call head office' : 'Phone'}</small><strong>{p.label}</strong></span>
+          </a>
+        ))}
+        <a class="contact-card" href={waLink()} target="_blank" rel="noopener">
+          <span class="item-icon" style="background:rgba(31,168,85,.12);color:#1FA855"><Icon name="whatsapp" /></span>
+          <span><small>WhatsApp</small><strong>0333-6932661 · 0312-6454966</strong></span>
+        </a>
+        <div class="contact-card">
+          <span class="item-icon"><Icon name="pin" /></span>
+          <span><small>Head office</small><strong>{company.address}</strong></span>
+        </div>
+        <div class="contact-card">
+          <span class="item-icon"><Icon name="building" /></span>
+          <span><small>Other offices</small><strong>Karachi · Lahore · Peshawar · Quetta · Sahiwal</strong></span>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Request a quote</h2>
+        <p class="form-intro">Fill in the form and it will open WhatsApp with your message ready to send.</p>
+        <form class="form" id="quote-form" data-wa={whatsappNumber}>
+          <div class="field-grid">
+            <div class="field"><label for="name">Your name <span class="req">*</span></label><input id="name" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="org">Organisation / department</label><input id="org" name="org" autocomplete="organization" /></div>
+            <div class="field"><label for="phone">Phone <span class="req">*</span></label><input id="phone" name="phone" type="tel" required autocomplete="tel" /></div>
+            <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" /></div>
+          </div>
+          <div class="field">
+            <label for="service">Service needed</label>
+            <select id="service" name="service">
+              {services.map((s) => <option>{s.title}</option>)}
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field"><label for="message">Details <span class="req">*</span></label><textarea id="message" name="message" required placeholder="Quantity, model, site details…"></textarea></div>
+          <button type="submit" class="btn btn-primary submit"><Icon name="whatsapp" /> Send on WhatsApp</button>
+          <p class="form-note">Prefer to call? <a href="tel:+923336932661"><strong>0333-6932661</strong></a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('quote-form') as HTMLFormElement;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      (document.activeElement as HTMLElement | null)?.blur();
+      const d = new FormData(form);
+      const lines = [
+        'Assalam o Alaikum, I would like a quote.',
+        `Name: ${d.get('name')}`,
+        d.get('org') ? `Organisation: ${d.get('org')}` : '',
+        `Phone: ${d.get('phone')}`,
+        d.get('city') ? `City: ${d.get('city')}` : '',
+        `Service: ${d.get('service')}`,
+        `Details: ${d.get('message')}`,
+      ].filter(Boolean);
+      window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  </script>
+</Base>

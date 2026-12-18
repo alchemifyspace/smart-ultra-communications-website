@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { brandGroups, company, customers } from '../data/site';
+---
+<Base title={`Brands & Customers | ${company.name}`}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Brands &amp; customers</p>
+      <h1 class="hero-title">The equipment we trust, <em>and who trusts us.</em></h1>
+      <p class="lede">We deal in genuine products from leading radio, networking and security brands.</p>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      {brandGroups.map((g) => (
+        <div class="brand-group">
+          <div class="brand-group-head"><span class="item-icon"><Icon name={g.icon} /></span><h2>{g.title}</h2></div>
+          <div class="brand-grid">
+            {g.brands.map((b) => <div class="brand-tile reveal"><span>{b}</span></div>)}
+          </div>
+        </div>
+      ))}
+      <p class="form-note" style="text-align:left;margin-top:40px">Brand names are trademarks of their respective owners.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Our customers</p>
+        <h2 class="title">On duty with <em>Pakistan's forces.</em></h2>
+      </div>
+      <div class="customer-grid">
+        {customers.map((c) => <div class="customer reveal"><span class="ic"><Icon name={c.icon} /></span>{c.name}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

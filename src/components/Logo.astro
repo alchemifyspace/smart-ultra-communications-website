@@ -1,0 +1,12 @@
+---
+import LogoMark from './LogoMark.astro';
+interface Props { light?: boolean; id?: string }
+const { light = false, id = 'logo' } = Astro.props;
+---
+<span class:list={['suc-logo', { light }]}>
+  <LogoMark size={50} id={id} />
+  <span class="suc-logo-text">
+    <strong>Smart Ultra</strong>
+    <small>Communications</small>
+  </span>
+</span>

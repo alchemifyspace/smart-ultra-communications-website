@@ -1,0 +1,57 @@
+---
+// Illustration for the hero: a radio tower broadcasting over a city skyline at dusk.
+---
+<svg viewBox="0 0 900 1000" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Radio tower broadcasting signal over a city">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="32%" r="50%">
+      <stop offset="0" stop-color="#9DBBFF" stop-opacity=".55" />
+      <stop offset="1" stop-color="#9DBBFF" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1E4A" />
+      <stop offset="1" stop-color="#081534" />
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1000" fill="url(#glow)" />
+  <!-- stars -->
+  <g fill="#fff" opacity=".55">
+    <circle cx="90" cy="110" r="2" /><circle cx="190" cy="220" r="1.5" /><circle cx="760" cy="140" r="2" />
+    <circle cx="680" cy="80" r="1.4" /><circle cx="820" cy="300" r="1.6" /><circle cx="60" cy="380" r="1.4" />
+    <circle cx="300" cy="70" r="1.6" /><circle cx="590" cy="250" r="1.2" />
+  </g>
+  <!-- signal rings -->
+  <g fill="none" stroke="#CFE0FF" stroke-linecap="round">
+    <path d="M370 300 A90 90 0 0 1 370 160" stroke-width="10" opacity=".95" transform="translate(0 0)" />
+    <path d="M530 160 A90 90 0 0 1 530 300" stroke-width="10" opacity=".95" />
+    <path d="M320 350 A160 160 0 0 1 320 110" stroke-width="9" opacity=".7" />
+    <path d="M580 110 A160 160 0 0 1 580 350" stroke-width="9" opacity=".7" />
+    <path d="M268 400 A235 235 0 0 1 268 60" stroke-width="8" opacity=".45" />
+    <path d="M632 60 A235 235 0 0 1 632 400" stroke-width="8" opacity=".45" />
+    <path d="M214 450 A310 310 0 0 1 214 10" stroke-width="7" opacity=".25" />
+    <path d="M686 10 A310 310 0 0 1 686 450" stroke-width="7" opacity=".25" />
+  </g>
+  <!-- tower -->
+  <g stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M450 250 L370 760 M450 250 L530 760" />
+    <path d="M420 440 H480 M405 540 H495 M390 640 H510" />
+    <path d="M420 440 L495 540 M480 440 L405 540 M405 540 L510 640 M495 540 L390 640" stroke-width="5" opacity=".8" />
+    <path d="M450 130 V250" />
+  </g>
+  <circle cx="450" cy="230" r="26" fill="#fff" />
+  <circle cx="450" cy="230" r="11" fill="#1F5EDB" />
+  <circle cx="450" cy="124" r="9" fill="#FF5A5F" />
+  <!-- skyline -->
+  <path fill="#122C6B" d="M0 800 V700 h60 v-40 h70 v60 h50 v-90 h80 v70 h60 v40 h120 v-60 h70 v-80 h90 v100 h60 v-50 h80 v70 h70 v-40 h90 v120 z" />
+  <g fill="#FFD27A" opacity=".75">
+    <rect x="200" y="660" width="10" height="12" /><rect x="225" y="690" width="10" height="12" /><rect x="545" y="660" width="10" height="12" />
+    <rect x="565" y="690" width="10" height="12" /><rect x="700" y="700" width="10" height="12" /><rect x="80" y="690" width="10" height="12" />
+    <rect x="820" y="710" width="10" height="12" />
+  </g>
+  <rect y="790" width="900" height="210" fill="url(#ground)" />
+  <!-- ground signal waves -->
+  <g fill="none" stroke="#5D8DF0" stroke-width="3" opacity=".5">
+    <ellipse cx="450" cy="800" rx="160" ry="22" />
+    <ellipse cx="450" cy="800" rx="290" ry="40" opacity=".6" />
+    <ellipse cx="450" cy="800" rx="420" ry="58" opacity=".35" />
+  </g>
+</svg>

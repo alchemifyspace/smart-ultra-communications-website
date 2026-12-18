@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Cta from '../components/Cta.astro';
+import { company } from '../data/site';
+---
+<Base title={`About | ${company.name}`}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">About us</p>
+      <h1 class="hero-title">Clear communication <em>when it matters most.</em></h1>
+      <p class="lede">{company.legalName} is a Rawalpindi-based provider of radio, networking, security and IT solutions, serving customers across Pakistan.</p>
+    </div>
+  </section>
+
+  <section class="section white story">
+    <div class="container">
+      <div class="story-media reveal">
+        <div class="hero-panel"><div class="hero-art"><HeroArt /></div></div>
+        <div class="badge" style="top:auto;bottom:24px"><Icon name="pin" size={20} /> 6 offices across Pakistan</div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Who we are</p>
+        <h2 class="title">Built around <em>reliable links.</em></h2>
+        <p class="lede">We help security forces, government departments and businesses stay connected. Our work covers VHF/UHF and HF radio systems, computer networks, CCTV, telephone exchanges and the supply of computers and accessories.</p>
+        <p class="lede">With our head office in Rawalpindi and offices in Karachi, Lahore, Peshawar, Quetta and Sahiwal, we can survey, deliver, install and support equipment wherever our customers work.</p>
+        <ul class="checks">
+          <li><Icon name="check" /> Genuine, branded equipment</li>
+          <li><Icon name="check" /> Trained technicians</li>
+          <li><Icon name="check" /> Repair &amp; maintenance</li>
+          <li><Icon name="check" /> Nationwide offices</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="mv-grid">
+        <div class="mv dark reveal">
+          <span class="item-icon"><Icon name="target" /></span>
+          <h3>Our mission</h3>
+          <p>To give every team we serve dependable communication and security equipment, installed properly and backed by honest, long-term support.</p>
+        </div>
+        <div class="mv reveal">
+          <span class="item-icon"><Icon name="eye" /></span>
+          <h3>Our vision</h3>
+          <p>To be the first name departments and businesses across Pakistan call for radio, networking and security solutions, known for quality and for keeping our word.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">How we work</p>
+        <h2 class="title">Four steps, <em>no surprises.</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal"><div class="num">01</div><h3>Understand</h3><p>We meet you, visit the site and learn what you need to achieve.</p></div>
+        <div class="why-item reveal"><div class="num">02</div><h3>Design</h3><p>We plan coverage, network layout or camera positions and choose the right brands.</p></div>
+        <div class="why-item reveal"><div class="num">03</div><h3>Deliver &amp; install</h3><p>Equipment is supplied, programmed, installed and tested by our team.</p></div>
+        <div class="why-item reveal"><div class="num">04</div><h3>Support</h3><p>We stay with you for repairs, spare parts, upgrades and maintenance.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head center" style="margin-bottom:40px">
+        <p class="eyebrow">Service center</p>
+        <h2 class="title">Repairs done <em>right, and fast.</em></h2>
+        <p class="lede">Our service center repairs and maintains radios, repeaters, network equipment and cameras. Open {company.hours}.</p>
+      </div>
+      <div class="why-grid">
+        <div class="item reveal"><span class="item-icon"><Icon name="users" /></span><div><h3>Expert technicians</h3><p>Experienced in radio and network equipment.</p></div></div>
+        <div class="item reveal"><span class="item-icon"><Icon name="clock" /></span><div><h3>Quick turnaround</h3><p>Fast diagnosis and repair.</p></div></div>
+        <div class="item reveal"><span class="item-icon"><Icon name="shield" /></span><div><h3>Genuine parts</h3><p>Quality, brand-approved components.</p></div></div>
+        <div class="item reveal"><span class="item-icon"><Icon name="headset" /></span><div><h3>Ongoing support</h3><p>Maintenance plans for peace of mind.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

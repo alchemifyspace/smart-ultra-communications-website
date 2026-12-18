@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Cta from '../components/Cta.astro';
+import { company, customers, primaryPhone, services, url, waLink } from '../data/site';
+
+const featuredBrands = [
+  { name: 'Motorola', tag: 'Radios' }, { name: 'Kenwood', tag: 'Radios' }, { name: 'Hytera', tag: 'Radios' },
+  { name: 'Icom', tag: 'Radios' }, { name: 'Cisco', tag: 'Networking' }, { name: 'Huawei', tag: 'Networking' },
+  { name: 'Hikvision', tag: 'Cameras' }, { name: 'Dahua', tag: 'Cameras' },
+];
+---
+<Base solidNav={false}>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">Communication solutions · Rawalpindi</p>
+        <h1 class="hero-title">Keeping Pakistan's teams connected,
+          <em>on every frequency.</em>
+        </h1>
+        <p class="lede">Smart Ultra Communications supplies, installs and repairs VHF/UHF and HF radios, networks, CCTV cameras,
+          computers and telephone exchanges for security forces, departments and businesses nationwide.</p>
+        <div class="hero-actions">
+          <a href={url('contact/')} class="btn btn-primary">Get a quote <Icon name="arrow-right" /></a>
+          <a href={`tel:${primaryPhone.link}`} class="btn btn-ghost"><Icon name="phone" /> Call {primaryPhone.label}</a>
+        </div>
+        <div class="hero-meta">
+          <span class="label">We deal in</span>
+          <a class="chip" href={url('services/#vhf-uhf')}>VHF &amp; UHF</a>
+          <a class="chip" href={url('services/#hf')}>HF radio</a>
+          <a class="chip" href={url('services/#networking')}>Networking</a>
+          <a class="chip" href={url('services/#cctv')}>CCTV</a>
+          <a class="chip" href={url('services/#telephony')}>Exchanges</a>
+        </div>
+      </div>
+
+      <div class="hero-media reveal">
+        <div class="hero-panel"><div class="hero-art"><HeroArt /></div></div>
+        <div class="badge"><Icon name="signal" size={20} /> VHF · UHF · HF · IP</div>
+        <div class="float f1"><span class="ic"><Icon name="radio" /></span><span>Authorised brands<small>Motorola · Kenwood · Hytera</small></span></div>
+        <div class="float f2"><span class="ic"><Icon name="wrench" /></span><span>Repair &amp; service<small>In-house technicians</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts -->
+  <section class="facts">
+    <div class="container">
+      <div class="fact"><Icon name="pin" /><div><strong>Head office in Rawalpindi</strong><span>Plus Karachi, Lahore, Peshawar, Quetta &amp; Sahiwal</span></div></div>
+      <div class="fact"><Icon name="award" /><div><strong>Leading brands</strong><span>Motorola, Kenwood, Hytera, Icom, Cisco, Hikvision</span></div></div>
+      <div class="fact"><Icon name="shield" /><div><strong>Trusted by forces</strong><span>Police, Army, FC, Levies, FWO and more</span></div></div>
+      <div class="fact"><Icon name="headset" /><div><strong>After-sales support</strong><span>Programming, repair and maintenance</span></div></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section white" id="services">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2 class="title">Every link in your network, <em>handled right.</em></h2>
+        <p class="lede">From a single handheld radio to a city-wide repeater system, an office network or a camera setup, we supply it, install it and keep it running.</p>
+      </div>
+      <div class="service-grid">
+        {services.slice(0, 5).map((s) => (
+          <a class="service reveal" href={url(`services/#${s.slug}`)}>
+            <div class="service-icon"><Icon name={s.icon} /></div>
+            <div class="service-body"><h3>{s.title}</h3><p>{s.short}</p></div>
+          </a>
+        ))}
+        <div class="service dark reveal">
+          <div class="service-body">
+            <Icon name="message" />
+            <h3>Something else in mind?</h3>
+            <p>Telephone exchanges, repairs, bulk or tender supply: tell us what you need.</p>
+            <div style="margin-top:24px"><a href={url('contact/')} class="btn btn-primary">Ask us <Icon name="arrow-right" /></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands split -->
+  <section class="section split">
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow">Brands we deal in</p>
+        <h2 class="title">Genuine equipment from <em>names you trust.</em></h2>
+        <p class="lede">We work with the world's leading radio, networking and security brands, so you get reliable gear with real warranty and support.</p>
+        <div class="item-list">
+          <div class="item"><span class="item-icon"><Icon name="radio" /></span><div><h3>Radio communication</h3><p>Motorola, Kenwood, Hytera, Icom, Vertex, Barrett, Baofeng, TYT and HQT.</p></div></div>
+          <div class="item"><span class="item-icon"><Icon name="network" /></span><div><h3>Networking</h3><p>Cisco, Huawei, Ruijie Networks, TP-Link and D-Link.</p></div></div>
+          <div class="item"><span class="item-icon"><Icon name="camera" /></span><div><h3>Cameras &amp; CCTV</h3><p>Hikvision and Dahua surveillance systems.</p></div></div>
+        </div>
+        <div style="margin-top:32px"><a href={url('brands/')} class="btn btn-ghost">See all brands <Icon name="arrow-right" /></a></div>
+      </div>
+      <div class="brand-wall reveal">
+        {featuredBrands.map((b) => <div class="brand-tile"><span>{b.name}<small>{b.tag}</small></span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="section white">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Why SUC</p>
+        <h2 class="title">A partner, <em>not just a supplier.</em></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal"><div class="num">01</div><h3>We listen first</h3><p>We study your site, your team and your coverage needs before we recommend any equipment.</p></div>
+        <div class="why-item reveal"><div class="num">02</div><h3>The right solution</h3><p>Radios, repeaters, networks and cameras matched to your budget and the job.</p></div>
+        <div class="why-item reveal"><div class="num">03</div><h3>Proper installation</h3><p>Programming, antennas, cabling and setup done by trained technicians.</p></div>
+        <div class="why-item reveal"><div class="num">04</div><h3>Support that stays</h3><p>Repair, spare parts and maintenance long after the sale.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customers -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Our customers</p>
+        <h2 class="title">Trusted by those who <em>serve and protect.</em></h2>
+        <p class="lede">Our equipment is on duty with security forces and departments across Pakistan.</p>
+      </div>
+      <div class="customer-grid">
+        {customers.map((c) => <div class="customer reveal"><span class="ic"><Icon name={c.icon} /></span>{c.name}</div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Offices -->
+  <section class="section white">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our offices</p>
+        <h2 class="title">Nationwide reach, <em>local support.</em></h2>
+      </div>
+      <div class="office-grid">
+        {company.offices.map((o, i) => (
+          <div class:list={['office reveal', { hq: i === 0 }]}>
+            <Icon name={i === 0 ? 'building' : 'pin'} />
+            <div><strong>{o.replace(' (Head Office)', '')}</strong><small>{i === 0 ? 'Head office · Chaklala Scheme 3' : 'Regional office'}</small></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
