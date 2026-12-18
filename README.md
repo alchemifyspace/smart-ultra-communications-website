@@ -21,5 +21,5 @@ All company details (phones, address, offices, services, brands, customers) live
 
 ## Deploy
 
-Every push to `main` builds and deploys with GitHub Actions (`.github/workflows/deploy.yml`).
-In the repo settings, set **Pages → Source** to **GitHub Actions**. The custom domain comes from `public/CNAME`.
+Every push to `main` builds the site and publishes `dist/` to the `gh-pages` branch (`.github/workflows/deploy.yml`).
+In the repo settings, set **Pages → Source** to **Deploy from a branch → gh-pages / (root)**. The custom domain comes from `public/CNAME`.
